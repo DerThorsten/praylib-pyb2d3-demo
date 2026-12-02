@@ -1,5 +1,12 @@
 # Bridge Builder: a praylib + pyb2d3 demo
 
+[![pages](https://github.com/DerThorsten/praylib-pyb2d3-demo/actions/workflows/pages.yml/badge.svg)](https://github.com/DerThorsten/praylib-pyb2d3-demo/actions/workflows/pages.yml)
+[![play](https://img.shields.io/badge/play-in%20the%20browser-a6e22e)](https://derthorsten.github.io/praylib-pyb2d3-demo/)
+
+**Play it in the browser: <https://derthorsten.github.io/praylib-pyb2d3-demo/>**
+
+[![the game: a car on a truss bridge, colored by stress](screenshot.png)](https://derthorsten.github.io/praylib-pyb2d3-demo/)
+
 A small bridge building game in one Python file ([game/main.py](game/main.py)):
 [praylib](https://github.com/DerThorsten/praylib) (raylib + raygui) draws it and
 handles the input, [pyb2d3](https://github.com/DerThorsten/pyb2d3) (box2d 3) does
