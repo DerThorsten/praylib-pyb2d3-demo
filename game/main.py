@@ -25,6 +25,7 @@ MATERIALS = {
     "rope": (0.03, 0.0, 1500.0, 50, (215, 170, 60, 255)),  # only pulls
 }
 TOOLS = [*MATERIALS, "erase"]
+SPEEDS = ["x1", "x2", "x4"]  # how fast the test runs
 
 # name: (top edge of the left cliff, top edge of the right cliff,
 #        rocks in the gap: (x, top, half width))
@@ -148,6 +149,7 @@ class Game:
         self.screen = "menu"  # or "game"
         self.tool = 0  # index into TOOLS
         self.weight = 1.0  # vehicle weight factor
+        self.speed = 0  # index into SPEEDS
         self.show_stress = True
         self.show_debug = False
         self.show_grid = True
@@ -159,14 +161,6 @@ class Game:
         self.time = self.accumulator = 0.0
         self.terrain = None
         self.set_level(0)
-
-        # an example on the first level: a truss (a road deck, beams on top, diagonals)
-        deck = [self.add_node((x, 0.0)) for x in (-8.0, -4.0, 0.0, 4.0, 8.0)]
-        top = [self.add_node((x, 2.0)) for x in (-6.0, -2.0, 2.0, 6.0)]
-        self.beams = [(a, b, "road") for a, b in zip(deck[:-1], deck[1:])]
-        self.beams += [(a, b, "beam") for a, b in zip(top[:-1], top[1:])]
-        for k, t in enumerate(top):
-            self.beams += [(deck[k], t, "beam"), (t, deck[k + 1], "beam")]
 
     # ---- the level ----
 
@@ -235,6 +229,16 @@ class Game:
         grid = (round(x / GRID) * GRID, round(y / GRID) * GRID)
         return grid if span(start, grid) <= limit else (x, y)
 
+    def blocked(self, p, q):
+        """does the beam from p to q run inside a cliff or a rock? (along their
+        surface is fine: the anchors are there)"""
+        for k in range(17):
+            x, y = (p[i] + k / 16 * (q[i] - p[i]) for i in (0, 1))
+            for cx, top, half in self.ground_boxes:
+                if abs(x - cx) < half - 0.01 and y < top - 0.01:
+                    return True
+        return False
+
     def erase(self, p):
         """erase the beam at the point p"""
 
@@ -274,7 +278,9 @@ class Game:
         if self.start is not None:
             self.cursor = self.end_point(mouse)
             if pr.is_mouse_button_released(pr.MOUSE_BUTTON_LEFT):
-                if pr.get_mouse_x() > PANEL:  # (released over the menu: cancelled)
+                # (released over the menu or inside the ground: cancelled)
+                inside = self.blocked(self.nodes[self.start], self.cursor)
+                if pr.get_mouse_x() > PANEL and not inside:
                     end = self.add_node(self.cursor)
                     if end != self.start:
                         self.beams.append((self.start, end, TOOLS[self.tool]))
@@ -422,7 +428,8 @@ class Game:
         if self.screen == "game" and self.building:
             self.handle_mouse()
         elif not self.building:
-            self.accumulator += min(dt, 0.1)
+            # (sped up: more physics steps per frame, the steps stay the same)
+            self.accumulator += min(dt, 0.1) * int(SPEEDS[self.speed][1:])
             while self.accumulator >= STEP:
                 self.accumulator -= STEP
                 self.step()
@@ -451,8 +458,9 @@ class Game:
             for a, b, name in self.beams:
                 self.draw_member(self.nodes[a], self.nodes[b], name, MATERIALS[name][4])
             if self.start is not None:
-                color = pr.fade(MATERIALS[TOOLS[self.tool]][4], 0.6)
-                self.draw_member(self.nodes[self.start], self.cursor, TOOLS[self.tool], color)
+                start = self.nodes[self.start]  # red: not possible, it is inside the ground
+                color = pr.RED if self.blocked(start, self.cursor) else MATERIALS[TOOLS[self.tool]][4]
+                self.draw_member(start, self.cursor, TOOLS[self.tool], pr.fade(color, 0.6))
             for k, node in enumerate(self.nodes):
                 color = (210, 50, 50, 255) if k < len(self.fixed) else pr.RAYWHITE
                 pr.draw_circle_v(flip(node), 0.22 if k == self.hover else 0.16, DARK)
@@ -581,11 +589,15 @@ class Game:
         elif gui.button((x, 316, w, 44), gui.icon_text(gui.ICON_TOOLS, "Build")):
             self.to_build_mode()
 
-        gui.line((x, 372, w, 10), None)
-        gui.label((x, 386, w, 20), "View")
-        _, self.show_stress = gui.check_box((x, 412, 20, 20), "Stress", self.show_stress)
-        _, self.show_debug = gui.check_box((x, 440, 20, 20), "Physics debug draw", self.show_debug)
-        _, self.show_grid = gui.check_box((x, 468, 20, 20), "Grid", self.show_grid)
+        gui.label((x, 368, 60, 26), "Speed")
+        third = (w - 60 - 8) / 3
+        _, self.speed = gui.toggle_group((x + 60, 368, third, 26), ";".join(SPEEDS), self.speed)
+
+        gui.line((x, 404, w, 10), None)
+        gui.label((x, 418, w, 20), "View")
+        _, self.show_stress = gui.check_box((x, 444, 20, 20), "Stress", self.show_stress)
+        _, self.show_debug = gui.check_box((x, 472, 20, 20), "Physics debug draw", self.show_debug)
+        _, self.show_grid = gui.check_box((x, 500, 20, 20), "Grid", self.show_grid)
 
         if gui.button((x, H - 42, w, 30), gui.icon_text(gui.ICON_BURGER_MENU, "Levels")):
             self.to_build_mode()
@@ -617,7 +629,7 @@ class Game:
         message = "All vehicles made it across." if won else f"The {name} fell into the water."
         gui.label((x + 20, y + 40, w - 40, 30), message)
         action = "Menu" if last else "Next level"
-        if gui.button((x + 20, y + 95, 150, 36), action if won else "Fix the bridge"):
+        if gui.button((x + 20, y + 95, w - 40, 36), action if won else "Fix the bridge"):
             if not won:
                 self.to_build_mode()
             elif last:
@@ -625,8 +637,6 @@ class Game:
                 self.screen = "menu"
             else:
                 self.set_level(self.level + 1)
-        if gui.button((x + w - 170, y + 95, 150, 36), "Keep watching"):
-            self.result = "seen"
 
 
 pr.init_window(W, H, "Bridge Builder - praylib + pyb2d3")
