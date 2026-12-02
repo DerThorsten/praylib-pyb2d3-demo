@@ -31,21 +31,13 @@ pixi run serve      # build the web page (site/) and serve it on http://localhos
 
 ## How the web page is made
 
-`pixi run deploy` is one call of the tool shipped with praylib:
+One command of the tool shipped with praylib:
 
 ```bash
 python -m praylib.deploy game --out site
 ```
 
-It writes a static page into `site/`: the `game` folder, pyjs (CPython for
-WebAssembly) and the praylib and pyb2d3 packages from
-[emscripten-forge](https://emscripten-forge.org). What the page looks like is in
-[game/deploy.json](game/deploy.json): the title, the extra packages, and the
-canvas scaled to the window (`"canvas": "fit"`). The page is the game only, with
-a loading bar and fullscreen; `pr.toggle_fullscreen()` (the *Fullscreen* button)
-works in the browser too. Any static host serves it;
-[.github/workflows/pages.yml](.github/workflows/pages.yml) publishes it on GitHub
-Pages (set **Settings → Pages → Source** to **GitHub Actions**).
-
-The only rule for code that should run in the browser: no loop of your own, but
-`pr.set_main_loop_callback(frame)`.
+The page's options are in [game/deploy.json](game/deploy.json), and
+[pages.yml](.github/workflows/pages.yml) publishes it on GitHub Pages. Everything
+else is in praylib's docs:
+[Deploying your game to the web](https://derthorsten.github.io/praylib/docs/web.html).
