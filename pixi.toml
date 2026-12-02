@@ -7,7 +7,7 @@ platforms = ["osx-arm64", "linux-64", "win-64"]
 python = "3.14.*"  # the python of the browser build (pyjs)
 
 [pypi-dependencies]
-praylib = ">=0.8"
+praylib = ">=0.9.1"
 pyb2d3 = ">=1.2"
 
 [tasks.start]
@@ -15,10 +15,11 @@ description = "Run the game natively"
 cmd = "python main.py"
 cwd = "game"
 
-# praylib and pyb2d3 for the browser come from emscripten-forge
+# praylib and pyb2d3 for the browser come from emscripten-forge; the page's
+# options (title, packages, canvas) are in game/deploy.json
 [tasks.deploy]
 description = "Build the web page into site/"
-cmd = "python -m praylib.deploy game --out site --packages pyb2d3 --title 'Bridge Builder'"
+cmd = "python -m praylib.deploy game --out site"
 
 [tasks.serve]
 description = "Serve site/ on http://localhost:8000"

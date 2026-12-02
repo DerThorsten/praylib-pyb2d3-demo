@@ -45,9 +45,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
+      - pypi: https://files.pythonhosted.org/packages/03/79/9d6954f314d11ebb560f0a5cf3a369ef0a3e2b5de83334ca2d7152492c3a/praylib-0.9.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/3e/bd/3fc5c4fc2e645f46f9f2feb0d7f2b3b82d136c272f948f57420f19a7e860/pyb2d3-1.2.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/a4/1f/fcdce1061fba2bfb2e9bfda01fbd8132d5f7522a4f7c8e2b2f629d54ee38/numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/b0/c2/4f3f87441196696283d38451bbb39d4c762110558463263c9c71dd053540/praylib-0.8.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       osx-arm64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
@@ -66,7 +66,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/readline-8.3-h8b90a29_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
-      - pypi: https://files.pythonhosted.org/packages/14/45/9382bfd8a415301429ef0678fdc40db4ceb8ffb8760520e71563b2f73487/praylib-0.8.1-cp312-abi3-macosx_11_0_arm64.whl
+      - pypi: https://files.pythonhosted.org/packages/10/79/51d7798af4e2b53da92f31f7e4fd736af8ebd04a8afa690b2365ef253068/praylib-0.9.1-cp312-abi3-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/18/46/5d1c70b54257a56b3137d6fcc90c6db306f6177c02951eac7ebb42e7e1c7/numpy-2.5.5-cp314-cp314-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/3a/2c/53f284895f8093404107a3faa6d14cd905eaa29ca938e9576e0db3731cd8/pyb2d3-1.2.0-cp312-abi3-macosx_11_0_arm64.whl
       win-64:
@@ -91,7 +91,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - pypi: https://files.pythonhosted.org/packages/65/b1/36968a98a5defc64ff4a66108b4779874cbffebca170d8227ce1c1cd4e41/pyb2d3-1.2.0-cp312-abi3-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/74/e2/494516771374b43060c1b778b371cba53d576abd3aee1275eecd73896e3b/numpy-2.5.5-cp314-cp314-win_amd64.whl
-      - pypi: https://files.pythonhosted.org/packages/b7/1a/f2c8a0ce447b4f0f8b1aef55a057a3b4f374e3ea992c502164c756f663f0/praylib-0.8.1-cp312-abi3-win_amd64.whl
+      - pypi: https://files.pythonhosted.org/packages/94/ae/ebc7f12e10c76330a4a4c5a76f4d76b1d8939592e57100f03da8eee439c6/praylib-0.9.1-cp312-abi3-win_amd64.whl
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -872,10 +872,17 @@ packages:
     - zstd >=1.6.0,<1.7.0a0
   size: 368181
   timestamp: 1795494307922
-- pypi: https://files.pythonhosted.org/packages/14/45/9382bfd8a415301429ef0678fdc40db4ceb8ffb8760520e71563b2f73487/praylib-0.8.1-cp312-abi3-macosx_11_0_arm64.whl
+- pypi: https://files.pythonhosted.org/packages/03/79/9d6954f314d11ebb560f0a5cf3a369ef0a3e2b5de83334ca2d7152492c3a/praylib-0.9.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
   name: praylib
-  version: 0.8.1
-  sha256: 86c3e88a02fe625e8698fa1c7e8bfe6553e868929c0360dd4ae6dcc1928c8e3b
+  version: 0.9.1
+  sha256: 128fdf1323f5814dbc9b7a5b2659e530e974dd6b89ccac0b20e5cf6a6bb75d11
+  requires_dist:
+  - numpy
+  requires_python: '>=3.10'
+- pypi: https://files.pythonhosted.org/packages/10/79/51d7798af4e2b53da92f31f7e4fd736af8ebd04a8afa690b2365ef253068/praylib-0.9.1-cp312-abi3-macosx_11_0_arm64.whl
+  name: praylib
+  version: 0.9.1
+  sha256: b253061df724567f722fb955a1fd4dce818b8a2db987a61b3189076f916d6111
   requires_dist:
   - numpy
   requires_python: '>=3.10'
@@ -910,22 +917,15 @@ packages:
   version: 2.5.5
   sha256: 20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710
   requires_python: '>=3.12'
+- pypi: https://files.pythonhosted.org/packages/94/ae/ebc7f12e10c76330a4a4c5a76f4d76b1d8939592e57100f03da8eee439c6/praylib-0.9.1-cp312-abi3-win_amd64.whl
+  name: praylib
+  version: 0.9.1
+  sha256: 77bec1d0863d72ab08e6d380e69fdbf389e26adbed2938aacf1afe74cf996130
+  requires_dist:
+  - numpy
+  requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/a4/1f/fcdce1061fba2bfb2e9bfda01fbd8132d5f7522a4f7c8e2b2f629d54ee38/numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
   name: numpy
   version: 2.5.5
   sha256: c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe
   requires_python: '>=3.12'
-- pypi: https://files.pythonhosted.org/packages/b0/c2/4f3f87441196696283d38451bbb39d4c762110558463263c9c71dd053540/praylib-0.8.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-  name: praylib
-  version: 0.8.1
-  sha256: b90b9b54b982cd8a8284776667927a9f8f211dde5660083d45829a5992ea794a
-  requires_dist:
-  - numpy
-  requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/b7/1a/f2c8a0ce447b4f0f8b1aef55a057a3b4f374e3ea992c502164c756f663f0/praylib-0.8.1-cp312-abi3-win_amd64.whl
-  name: praylib
-  version: 0.8.1
-  sha256: fce20c4ca36acd9e3778ef50d9ea5d7bb8ee4915ac29a40d9be79503ef1f5e0a
-  requires_dist:
-  - numpy
-  requires_python: '>=3.10'

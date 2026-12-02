@@ -599,6 +599,10 @@ class Game:
         _, self.show_debug = gui.check_box((x, 472, 20, 20), "Physics debug draw", self.show_debug)
         _, self.show_grid = gui.check_box((x, 500, 20, 20), "Grid", self.show_grid)
 
+        # (in the browser the page scales the canvas to the screen; natively the
+        # window would only get a larger, empty frame)
+        if pr.is_web() and gui.button((x, H - 78, w, 30), "Fullscreen"):
+            pr.toggle_fullscreen()
         if gui.button((x, H - 42, w, 30), gui.icon_text(gui.ICON_BURGER_MENU, "Levels")):
             self.to_build_mode()
             self.screen = "menu"

@@ -12,9 +12,9 @@ jobs:
         with:
           python-version: "3.13"
       # praylib.deploy only downloads: praylib and pyb2d3 for the browser come
-      # from emscripten-forge
-      - run: pip install praylib
-      - run: python -m praylib.deploy game --out site --packages pyb2d3 --title "Bridge Builder"
+      # from emscripten-forge. The page's options: game/deploy.json
+      - run: pip install "praylib>=0.9.1"
+      - run: python -m praylib.deploy game --out site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
