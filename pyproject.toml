@@ -1,0 +1,34 @@
+[project]
+name = "praylib-pyb2d3-demo"
+version = "0.1.0"
+
+# pixi run start / serve
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
+
+[tool.pixi.dependencies]
+python = "3.14.*"  # pyjs-pack needs it
+
+# praylib and pyb2d3: to run the game natively; pyjs-pack builds the web page
+[tool.pixi.pypi-dependencies]
+praylib = ">=0.9.1"
+pyb2d3 = ">=1.2"
+pyjs-pack = ">=0.2"
+
+[tool.pixi.tasks]
+start = { cmd = "python main.py", cwd = "game", description = "Run the game natively" }
+deploy = { cmd = "pyjs-pack build", description = "Build the web page into site/" }
+serve = { cmd = "pyjs-pack serve --open", depends-on = ["deploy"], description = "Serve site/ on http://localhost:8000 and open it" }
+
+# the web page (pyjs-pack build): praylib and pyb2d3 for the browser come
+# from emscripten-forge
+[tool.pyjs-pack]
+appdir = "game"
+outdir = "site"
+dependencies = ["praylib", "pyb2d3"]
+pre-main = "praylib"
+
+[tool.pyjs-pack.page]
+title = "Bridge Builder"
+canvas = "fit"
