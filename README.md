@@ -31,13 +31,12 @@ pixi run serve      # build the web page (site/) and serve it on http://localhos
 
 ## How the web page is made
 
-One command of the tool shipped with praylib:
+One command of [pyjs-pack](https://github.com/DerThorsten/pyjs-pack):
 
 ```bash
-python -m praylib.deploy game --out site
+pyjs-pack build
 ```
 
-The page's options are in [game/deploy.json](game/deploy.json), and
+The page's options are in [pyproject.toml](pyproject.toml) (`[tool.pyjs-pack]`), and
 [pages.yml](.github/workflows/pages.yml) publishes it on GitHub Pages. Everything
-else is in praylib's docs:
-[Deploying your game to the web](https://derthorsten.github.io/praylib/docs/web.html).
+else is in the README of pyjs-pack.

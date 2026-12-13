@@ -1,5 +1,0 @@
-{
-  "title": "Bridge Builder",
-  "packages": ["pyb2d3"],
-  "canvas": "fit"
-}
