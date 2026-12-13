@@ -2,6 +2,8 @@ name: pages
 on:
   push:
     branches: [main]
+  # a pull request is built and tested, not published
+  pull_request:
 
 jobs:
   build:
@@ -13,13 +15,19 @@ jobs:
           python-version: "3.14"
       # pyjs-pack only downloads: praylib and pyb2d3 for the browser come
       # from emscripten-forge. The page's options: pyproject.toml
-      - run: pip install "pyjs-pack >=0.2"
+      - run: pip install "pyjs-pack[test] >=0.2"
       - run: pyjs-pack build
-      - uses: actions/upload-pages-artifact@v3
+      # the page in headless chromium: only a page whose game starts without
+      # errors is published
+      - run: playwright install --with-deps chromium
+      - run: pyjs-pack test
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     permissions:
       pages: write
